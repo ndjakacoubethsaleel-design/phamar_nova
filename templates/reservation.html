@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Phamar Nova</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #2ECC71;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2ECC71;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* CONTENU */
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn-retour {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #2ECC71;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .page-titre {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .page-sous-titre {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* ÉTAPES */
+        .etapes-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .etape-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #2ECC71;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .etape-dot.inactive {
+            background: #ddd;
+            color: #999;
+        }
+
+        .etape-ligne {
+            flex: 1;
+            height: 2px;
+            background: #ddd;
+            margin: 0 8px;
+        }
+
+        .etape-ligne.active {
+            background: #2ECC71;
+        }
+
+        .etape-label {
+            font-size: 11px;
+            color: #777;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card-titre {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* RÉCAPITULATIF */
+        .pharmacie-info {
+            background: #f0fff5;
+            border: 1px solid #2ECC71;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pharmacie-info-icon {
+            background: #2ECC71;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .pharmacie-info-nom {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .pharmacie-info-adresse {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .recap-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .recap-item:last-child {
+            border-bottom: none;
+        }
+
+        .recap-nom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .recap-prix {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .recap-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2ECC71;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 5px;
+        }
+
+        /* FORMULAIRE */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #333;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2ECC71;
+        }
+
+        /* OPTIONS */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #eee;
+            color: #333;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: #2ECC71;
+            color: #2ECC71;
+        }
+
+        .option-btn.selected {
+            border-color: #2ECC71;
+            background: #f0fff5;
+            color: #2ECC71;
+            font-weight: bold;
+        }
+
+        .option-icon {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .option-label {
+            font-size: 13px;
+        }
+
+        /* BOUTON CONFIRMER */
+        .btn-confirmer {
+            width: 100%;
+            background: #2ECC71;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-confirmer:hover {
+            background: #27AE60;
+        }
+
+        /* CODE DE CONFIRMATION */
+        .confirmation {
+            display: none;
+        }
+
+        .confirmation-header {
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-header h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .confirmation-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .code-box {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 15px;
+        }
+
+        .code-label {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .code-value {
+            font-size: 42px;
+            font-weight: bold;
+            color: #2ECC71;
+            letter-spacing: 5px;
+            background: #f0fff5;
+            border: 2px dashed #2ECC71;
+            border-radius: 10px;
+            padding: 15px 30px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .code-info {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .chrono {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e67e22;
+            margin-top: 10px;
+        }
+
+        .sms-info {
+            background: #fff8e8;
+            border: 1px solid #f39c12;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 13px;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .actions-confirmation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-suivi {
+            background: #2ECC71;
+            color: white;
+        }
+
+        .btn-accueil {
+            background: white;
+            color: #2ECC71;
+            border: 2px solid #2ECC71 !important;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="/" class="logo">
+            <div class="logo-icon">+</div>
+            <div>
+                <div class="logo-text">PHARMANOVA</div>
+                <div class="logo-sub">Votre santé, notre priorité</div>
+            </div>
+        </a>
+    </header>
+
+    <div class="container">
+        <a href="/resultats" class="btn-retour">← Retour aux résultats</a>
+
+        <!-- FORMULAIRE -->
+        <div id="formulaire">
+            <div class="page-titre">Votre réservation</div>
+            <div class="page-sous-titre">
+                Complétez les informations pour réserver vos médicaments
+            </div>
+
+            <!-- BARRE ÉTAPES -->
+            <div class="etapes-bar">
+                <div>
+                    <div class="etape-dot">1</div>
+                    <div class="etape-label">Infos</div>
+                </div>
+                <div class="etape-ligne active"></div>
+                <div>
+                    <div class="etape-dot">2</div>
+                    <div class="etape-label">Paiement</div>
+                </div>
+                <div class="etape-ligne"></div>
+                <div>
+                    <div class="etape-dot inactive">3</div>
+                    <div class="etape-label">Confirmation</div>
+                </div>
+            </div>
+
+            <!-- RÉCAPITULATIF -->
+            <div class="card">
+                <div class="card-titre">📋 Récapitulatif</div>
+
+                <div class="pharmacie-info">
+                    <div class="pharmacie-info-icon">+</div>
+                    <div>
+                        <div class="pharmacie-info-nom">Pharmacie Sainte Cécile</div>
+                        <div class="pharmacie-info-adresse">📍 Marcory, Zone 4 — 0,8 km</div>
+                    </div>
+                </div>
+
+                <div class="recap-item">
+                    <span class="recap-nom">💊 Paracétamol 500mg</span>
+                    <span class="recap-prix">1 500 FCFA</span>
+                </div>
+                <div class="recap-item">
+                    <span class="recap-nom">💊 Amoxicilline 250mg</span>
+                    <span class="recap-prix">2 000 FCFA</span>
+                </div>
+
+                <div class="recap-total">
+                    <span>Total médicaments</span>
+                    <span>3 500 FCFA</span>
+                </div>
+            </div>
+
+            <!-- TÉLÉPHONE -->
+            <div class="card">
+                <div class="card-titre">📱 Votre téléphone</div>
+                <div class="form-group">
+                    <label>Numéro pour recevoir votre code de réservation</label>
+                    <input type="tel" id="telephone"
+                           placeholder="Ex: 07 XX XX XX XX"/>
+                </div>
+            </div>
+
+            <!-- DURÉE RÉSERVATION -->
+            <div class="card">
+                <div class="card-titre">⏱️ Durée de réservation</div>
+                <div class="options-grid">
+                    <div class="option-btn" onclick="selectionner(this,'duree','30')">
+                        <div class="option-icon">⏱️</div>
+                        <div class="option-label">30 minutes</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'duree','60')">
+                        <div class="option-icon">⏰</div>
+                        <div class="option-label">1 heure</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'duree','120')">
+                        <div class="option-icon">🕐</div>
+                        <div class="option-label">2 heures</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'duree','480')">
+                        <div class="option-icon">📅</div>
+                        <div class="option-label">Aujourd'hui</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE PAIEMENT -->
+            <div class="card">
+                <div class="card-titre">💰 Mode de paiement</div>
+                <div class="options-grid">
+                    <div class="option-btn" onclick="selectionner(this,'paiement','wave')">
+                        <div class="option-icon">📱</div>
+                        <div class="option-label">Wave</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'paiement','mtn')">
+                        <div class="option-icon">📱</div>
+                        <div class="option-label">MTN Money</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'paiement','orange')">
+                        <div class="option-icon">📱</div>
+                        <div class="option-label">Orange Money</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'paiement','especes')">
+                        <div class="option-icon">💵</div>
+                        <div class="option-label">Espèces</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE LIVRAISON -->
+            <div class="card">
+                <div class="card-titre">🚚 Mode de livraison</div>
+                <div class="options-grid">
+                    <div class="option-btn" onclick="selectionner(this,'livraison','domicile')">
+                        <div class="option-icon">🏠</div>
+                        <div class="option-label">Livraison à domicile</div>
+                    </div>
+                    <div class="option-btn" onclick="selectionner(this,'livraison','retrait')">
+                        <div class="option-icon">🏥</div>
+                        <div class="option-label">Retrait en pharmacie</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-confirmer" onclick="confirmer()">
+                ✅ CONFIRMER LA RÉSERVATION
+            </button>
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div class="confirmation" id="confirmation">
+
+            <div class="confirmation-header">
+                <div style="font-size:50px;margin-bottom:10px;">✅</div>
+                <h2>Réservation confirmée !</h2>
+                <p>Vos médicaments sont réservés</p>
+            </div>
+
+            <div class="code-box">
+                <div class="code-label">Votre code de réservation</div>
+                <div class="code-value" id="codeAffiche"></div>
+                <div class="code-info">
+                    Montrez ce code à la pharmacie<br>
+                    ou utilisez-le pour suivre votre livraison
+                </div>
+                <div class="chrono" id="chrono"></div>
+            </div>
+
+            <div class="sms-info">
+                📱 Un SMS a été envoyé sur votre téléphone :
+                <strong id="telAffiche"></strong>
+            </div>
+
+            <div class="card">
+                <div class="card-titre">📍 Pharmacie Sainte Cécile</div>
+                <p style="font-size:13px;color:#777;margin-bottom:8px;">
+                    Marcory, Zone 4, Abidjan
+                </p>
+                <p style="font-size:13px;color:#777;">
+                    📞 07 XX XX XX XX
+                </p>
+            </div>
+
+            <div class="actions-confirmation">
+                <button class="btn-action btn-suivi"
+                        onclick="window.location.href='/suivi'">
+                    📍 Suivre ma commande
+                </button>
+                <button class="btn-action btn-accueil"
+                        onclick="window.location.href='/'">
+                    🏠 Retour accueil
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let selections = { duree: null, paiement: null, livraison: null };
+        let countdown;
+
+        function selectionner(el, type, val) {
+            document.querySelectorAll(`[onclick*="'${type}'"]`)
+                .forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            selections[type] = val;
+        }
+
+        function genererCode() {
+            const lettres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const chiffres = Math.floor(1000 + Math.random() * 9000);
+            const lettre = lettres[Math.floor(Math.random() * lettres.length)];
+            return 'PH-' + lettre + chiffres;
+        }
+
+        function demarrerChrono(minutes) {
+            let secondes = minutes * 60;
+            const div = document.getElementById('chrono');
+            countdown = setInterval(() => {
+                const min = Math.floor(secondes / 60);
+                const sec = secondes % 60;
+                div.textContent = `⏱️ Expire dans : ${min}min ${sec < 10 ? '0' : ''}${sec}s`;
+                if (secondes <= 0) {
+                    clearInterval(countdown);
+                    div.textContent = '❌ Réservation expirée';
+                    div.style.color = '#e74c3c';
+                }
+                secondes--;
+            }, 1000);
+        }
+
+        function confirmer() {
+            const tel = document.getElementById('telephone').value.trim();
+            if (!tel) {
+                alert('Entrez votre numéro de téléphone !');
+                return;
+            }
+            if (!selections.duree) {
+                alert('Choisissez une durée de réservation !');
+                return;
+            }
+            if (!selections.paiement) {
+                alert('Choisissez un mode de paiement !');
+                return;
+            }
+            if (!selections.livraison) {
+                alert('Choisissez un mode de livraison !');
+                return;
+            }
+
+            const code = genererCode();
+            document.getElementById('codeAffiche').textContent = code;
+            document.getElementById('telAffiche').textContent = tel;
+            document.getElementById('formulaire').style.display = 'none';
+            document.getElementById('confirmation').style.display = 'block';
+            demarrerChrono(parseInt(selections.duree));
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Pharmacie - Phamar Nova</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #2ECC71;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2ECC71;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #777;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .titre {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .titre h1 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .titre p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 18px;
+        }
+
+        .gratuit-badge {
+            background: #2ECC71;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .avantages {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .avantages li {
+            padding: 6px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .avantages li::before {
+            content: "✅ ";
+        }
+
+        .prix-info {
+            color: #e67e22;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #333;
+            outline: none;
+            transition: border 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2ECC71;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .upload-box {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .upload-box:hover {
+            border-color: #2ECC71;
+            background: #f0fff5;
+        }
+
+        .upload-box input { display: none; }
+
+        .upload-box .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .upload-box p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .upload-box.uploaded {
+            border-color: #2ECC71;
+            background: #f0fff5;
+        }
+
+        .upload-box.uploaded p {
+            color: #2ECC71;
+            font-weight: 500;
+        }
+
+        .upload-label {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .alert-erreur {
+            display: none;
+            background: #fde8e8;
+            border: 1px solid #e74c3c;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .btn-inscrire {
+            width: 100%;
+            background: #2ECC71;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-inscrire:hover { background: #27AE60; }
+
+        .btn-inscrire.loading {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .connexion-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .connexion-link a {
+            color: #2ECC71;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .confirmation {
+            display: none;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .confirmation .icon-big {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .confirmation h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .confirmation p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .tel-badge {
+            background: #f0fff5;
+            border: 1px solid #2ECC71;
+            color: #2ECC71;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .btn-accueil {
+            display: inline-block;
+            background: #2ECC71;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">
+            <div class="logo-icon">+</div>
+            <div>
+                <div class="logo-text">PHARMANOVA</div>
+                <div class="logo-sub">Votre santé, notre priorité</div>
+            </div>
+        </a>
+        <a href="/pharmacie/connexion"
+           style="color:#2ECC71;text-decoration:none;font-size:14px;font-weight:500;">
+            Déjà inscrit ? Se connecter
+        </a>
+    </header>
+
+    <div class="container">
+
+        <div class="titre">
+            <h1>🏥 Inscrire ma pharmacie</h1>
+            <p>Rejoignez Phamar Nova et touchez plus de clients à Abidjan</p>
+        </div>
+
+        <div id="formulaire">
+
+            <div class="alert-erreur" id="alertErreur"></div>
+
+            <!-- OFFRE -->
+            <div class="card">
+                <h2>🎁 Offre de lancement</h2>
+                <span class="gratuit-badge">1er mois GRATUIT</span>
+                <ul class="avantages">
+                    <li>Visible par tous les clients d'Abidjan</li>
+                    <li>Commandes automatiques 24h/24</li>
+                    <li>Gestion du stock en ligne</li>
+                    <li>Portefeuille et retraits Wave/MTN</li>
+                    <li>Support WhatsApp dédié</li>
+                </ul>
+                <p class="prix-info">Ensuite : 15 000 FCFA/mois seulement</p>
+            </div>
+
+            <!-- INFOS -->
+            <div class="card">
+                <h2>🏥 Informations de la pharmacie</h2>
+
+                <div class="form-group">
+                    <label>Nom de la pharmacie *</label>
+                    <input type="text" id="nomPharmacie"
+                           placeholder="Ex: Pharmacie Cocody"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Nom du propriétaire *</label>
+                    <input type="text" id="nomProprietaire"
+                           placeholder="Ex: Dr. Jean Kouassi"/>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Téléphone *</label>
+                        <input type="tel" id="telephone"
+                               placeholder="07 XX XX XX XX"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email"
+                               placeholder="pharmacie@email.com"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Adresse complète *</label>
+                    <input type="text" id="adresse"
+                           placeholder="Ex: Rue des Jardins, Cocody"/>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quartier *</label>
+                        <input type="text" id="quartier"
+                               placeholder="Ex: Angré"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Commune *</label>
+                        <select id="commune">
+                            <option value="">Choisir</option>
+                            <option>Cocody</option>
+                            <option>Plateau</option>
+                            <option>Yopougon</option>
+                            <option>Adjamé</option>
+                            <option>Abobo</option>
+                            <option>Marcory</option>
+                            <option>Treichville</option>
+                            <option>Koumassi</option>
+                            <option>Port-Bouët</option>
+                            <option>Attécoubé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Numéro de licence *</label>
+                    <input type="text" id="licence"
+                           placeholder="Ex: LIC-2024-XXXX"/>
+                </div>
+            </div>
+
+            <!-- DOCUMENTS -->
+            <div class="card">
+                <h2>📄 Documents obligatoires</h2>
+
+                <span class="upload-label">CNI Recto *</span>
+                <div class="upload-box" id="boxRecto"
+                     onclick="document.getElementById('cniRecto').click()">
+                    <div class="icon">📸</div>
+                    <p id="texteRecto">Cliquez pour uploader la CNI (face avant)</p>
+                    <input type="file" id="cniRecto" accept="image/*"
+                           onchange="marquerUpload('cniRecto','texteRecto','boxRecto')"/>
+                </div>
+
+                <span class="upload-label">CNI Verso *</span>
+                <div class="upload-box" id="boxVerso"
+                     onclick="document.getElementById('cniVerso').click()">
+                    <div class="icon">📸</div>
+                    <p id="texteVerso">Cliquez pour uploader la CNI (face arrière)</p>
+                    <input type="file" id="cniVerso" accept="image/*"
+                           onchange="marquerUpload('cniVerso','texteVerso','boxVerso')"/>
+                </div>
+
+                <span class="upload-label">Licence pharmacie *</span>
+                <div class="upload-box" id="boxLicence"
+                     onclick="document.getElementById('licenceDoc').click()">
+                    <div class="icon">📄</div>
+                    <p id="texteLicence">Cliquez pour uploader la licence</p>
+                    <input type="file" id="licenceDoc" accept="image/*,.pdf"
+                           onchange="marquerUpload('licenceDoc','texteLicence','boxLicence')"/>
+                </div>
+            </div>
+
+            <button class="btn-inscrire" id="btnInscrire" onclick="inscrire()">
+                ✅ ENVOYER MA DEMANDE
+            </button>
+
+            <div class="connexion-link">
+                Déjà un compte ?
+                <a href="/pharmacie/connexion">Se connecter</a>
+            </div>
+
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div class="confirmation" id="confirmation">
+            <div class="icon-big">⏳</div>
+            <h2>Demande envoyée !</h2>
+            <p>Votre demande est en cours de vérification.</p>
+            <p>Vous recevrez votre mot de passe par SMS dans les
+               <strong>24 heures</strong>.</p>
+            <p>SMS envoyé au :</p>
+            <div class="tel-badge" id="telConfirm"></div>
+            <br>
+            <a href="/" class="btn-accueil">🏠 Retour à l'accueil</a>
+        </div>
+
+    </div>
+
+    <script>
+        function marquerUpload(inputId, texteId, boxId) {
+            const input = document.getElementById(inputId);
+            const texte = document.getElementById(texteId);
+            const box = document.getElementById(boxId);
+            if (input.files.length > 0) {
+                texte.textContent = '✅ ' + input.files[0].name;
+                box.classList.add('uploaded');
+            }
+        }
+
+        function inscrire() {
+            const nom = document.getElementById('nomPharmacie').value.trim();
+            const proprietaire = document.getElementById('nomProprietaire').value.trim();
+            const tel = document.getElementById('telephone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const adresse = document.getElementById('adresse').value.trim();
+            const quartier = document.getElementById('quartier').value.trim();
+            const commune = document.getElementById('commune').value;
+            const licence = document.getElementById('licence').value.trim();
+            const btn = document.getElementById('btnInscrire');
+            const alertDiv = document.getElementById('alertErreur');
+
+            if (!nom || !proprietaire || !tel ||
+                !adresse || !quartier || !commune || !licence) {
+                alertDiv.style.display = 'block';
+                alertDiv.textContent = '❌ Remplissez tous les champs obligatoires !';
+                return;
+            }
+
+            btn.textContent = 'Envoi en cours...';
+            btn.classList.add('loading');
+            alertDiv.style.display = 'none';
+
+            fetch('/pharmacie/inscription', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    nomPharmacie: nom,
+                    nomProprietaire: proprietaire,
+                    telephone: tel,
+                    email: email,
+                    adresse: adresse,
+                    quartier: quartier,
+                    commune: commune,
+                    licence: licence
+                })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('formulaire').style.display = 'none';
+                    document.getElementById('confirmation').style.display = 'block';
+                    document.getElementById('telConfirm').textContent = tel;
+                } else {
+                    alertDiv.style.display = 'block';
+                    alertDiv.textContent = '❌ ' + data.message;
+                    btn.textContent = '✅ ENVOYER MA DEMANDE';
+                    btn.classList.remove('loading');
+                }
+            })
+            .catch(() => {
+                alertDiv.style.display = 'block';
+                alertDiv.textContent = '❌ Erreur de connexion. Réessayez.';
+                btn.textContent = '✅ ENVOYER MA DEMANDE';
+                btn.classList.remove('loading');
+            });
+        }
+    </script>
+
+</body>
+</html>

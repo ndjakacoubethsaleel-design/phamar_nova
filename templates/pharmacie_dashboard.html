@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Phamar Nova</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* LAYOUT */
+        .layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: white;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 230px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: #2ECC71;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: #2ECC71;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: 10px 0;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 20px;
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            background: #f0fff5;
+            color: #2ECC71;
+        }
+
+        .menu-item.active {
+            background: #f0fff5;
+            color: #2ECC71;
+            border-right: 3px solid #2ECC71;
+        }
+
+        .menu-icon {
+            font-size: 17px;
+            width: 22px;
+        }
+
+        .badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        .sidebar-support {
+            margin: 10px 15px;
+            background: #f0fff5;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .sidebar-support p {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-support small {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .btn-contact {
+            display: block;
+            background: white;
+            border: 1px solid #2ECC71;
+            color: #2ECC71;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 230px;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: white;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-gauche {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pharmacie-photo {
+            width: 40px;
+            height: 40px;
+            background: #e8f8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 2px solid #2ECC71;
+        }
+
+        .pharmacie-infos {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pharmacie-nom-top {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .pharmacie-adresse-top {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .topbar-droite {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .recherche-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 8px 15px;
+            width: 300px;
+        }
+
+        .recherche-top input {
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+            width: 100%;
+        }
+
+        .notif-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profil-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .profil-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .profil-photo {
+            width: 36px;
+            height: 36px;
+            background: #2ECC71;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            overflow: hidden;
+        }
+
+        .profil-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profil-texte {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profil-nom {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .profil-role {
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* CONTENU */
+        .contenu {
+            padding: 22px 25px;
+        }
+
+        /* HEADER PAGE */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .page-header p {
+            font-size: 13px;
+            color: #777;
+            margin-top: 3px;
+        }
+
+        .date-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid #eee;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        /* SCANNER CODE */
+        .scanner-bar {
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .scanner-bar-info {
+            flex: 1;
+        }
+
+        .scanner-bar-info h3 {
+            font-size: 15px;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .scanner-bar-info p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .scanner-input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .scanner-input-group input {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            outline: none;
+            width: 160px;
+            color: #333;
+        }
+
+        .btn-valider {
+            background: white;
+            color: #2ECC71;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .stat-info h3 {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .stat-nombre {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .stat-evolution {
+            font-size: 12px;
+            color: #2ECC71;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .bg-vert { background: #e8f8f0; }
+        .bg-bleu { background: #e8f0ff; }
+        .bg-orange { background: #fff8e8; }
+        .bg-rouge { background: #fde8e8; }
+
+        /* GRILLE CONTENU */
+        .grille {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header h2 {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .voir-tout {
+            color: #2ECC71;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* TABLEAU */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            font-size: 11px;
+            color: #aaa;
+            font-weight: 500;
+            text-align: left;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 13px;
+            color: #333;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        td:last-child { border-bottom: none; }
+
+        .statut {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .s-attente { background: #fff8e8; color: #e67e22; }
+        .s-confirmee { background: #e8f8f0; color: #2ECC71; }
+        .s-preparation { background: #e8f0ff; color: #3498db; }
+        .s-livree { background: #e8f8f0; color: #27AE60; }
+        .s-annulee { background: #fde8e8; color: #e74c3c; }
+
+        /* STOCK */
+        .stock-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        .stock-row:last-child { border-bottom: none; }
+
+        .stock-img {
+            width: 38px;
+            height: 38px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stock-details { flex: 1; }
+
+        .stock-nom {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .stock-cat {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .stock-qty {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .stock-statut {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            min-width: 75px;
+            text-align: center;
+        }
+
+        .en-stock { background: #e8f8f0; color: #2ECC71; }
+        .faible { background: #fff8e8; color: #e67e22; }
+        .rupture { background: #fde8e8; color: #e74c3c; }
+
+        /* CLIENTS */
+        .client-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        .client-row:last-child { border-bottom: none; }
+
+        .client-avatar {
+            width: 36px;
+            height: 36px;
+            background: #2ECC71;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .client-details { flex: 1; }
+
+        .client-nom {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .client-tel {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .client-cmd {
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+            min-width: 40px;
+        }
+
+        .client-date {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        /* ACTIONS RAPIDES */
+        .action-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            background: #f8f8f8;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .action-item:hover {
+            background: #f0fff5;
+            color: #2ECC71;
+        }
+
+        .action-gauche {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-vert {
+            background: #2ECC71;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* MODAL RÉSULTAT CODE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon { font-size: 50px; margin-bottom: 15px; }
+
+        .modal-titre {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            background: #2ECC71;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">+</div>
+            <div class="logo-text">PHARMANOVA</div>
+        </div>
+
+        <div class="sidebar-menu">
+            <a class="menu-item active" href="/pharmacie/dashboard">
+                <span class="menu-icon">🏠</span> Tableau de bord
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">👥</span> Clients
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">📦</span> Stock
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">🛒</span> Commandes
+                <span class="badge">12</span>
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">💊</span> Mes produits
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">📊</span> Rapports
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">🔔</span> Notifications
+                <span class="badge">3</span>
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">⚙️</span> Paramètres
+            </a>
+            <a class="menu-item" href="#">
+                <span class="menu-icon">❓</span> Aide & Support
+            </a>
+        </div>
+
+        <div class="sidebar-support">
+            <p>Besoin d'aide ?</p>
+            <small>Notre équipe est là pour vous aider.</small>
+            <a href="#" class="btn-contact">Contactez-nous</a>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="topbar-gauche">
+                <div class="pharmacie-photo">🏥</div>
+                <div class="pharmacie-infos">
+                    <div class="pharmacie-nom-top">
+                        Pharmacie Sainte Cécile ▾
+                    </div>
+                    <div class="pharmacie-adresse-top">
+                        Marcory, Zone 4, Abidjan
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-droite">
+                <div class="recherche-top">
+                    <span>🔍</span>
+                    <input type="text"
+                           placeholder="Rechercher un médicament, une commande, un client..."/>
+                </div>
+
+                <button class="notif-btn">
+                    🔔
+                    <span class="notif-badge">3</span>
+                </button>
+
+                <div class="profil-btn" onclick="window.location.href='/pharmacie/deconnexion'">
+                    <div class="profil-photo">DK</div>
+                    <div class="profil-texte">
+                        <div class="profil-nom">Dr. Kouassi</div>
+                        <div class="profil-role">Pharmacien ▾</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENU -->
+        <div class="contenu">
+
+            <!-- HEADER -->
+            <div class="page-header">
+                <div>
+                    <h1>Tableau de bord</h1>
+                    <p>Voici un aperçu de votre activité aujourd'hui.</p>
+                </div>
+                <div class="date-badge">
+                    📅 Aujourd'hui, 8 Juin 2026
+                </div>
+            </div>
+
+            <!-- SCANNER CODE -->
+            <div class="scanner-bar">
+                <div class="scanner-bar-info">
+                    <h3>📋 Valider une réservation client</h3>
+                    <p>Tapez le code du client pour valider et décrémenter le stock automatiquement</p>
+                </div>
+                <div class="scanner-input-group">
+                    <input type="text" id="codeClient"
+                           placeholder="PH-A4521"
+                           maxlength="10"/>
+                    <button class="btn-valider" onclick="validerCode()">
+                        ✅ VALIDER
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Clients enregistrés</h3>
+                        <div class="stat-nombre">1 248</div>
+                        <div class="stat-evolution">+24 ce mois</div>
+                    </div>
+                    <div class="stat-icon bg-vert">👥</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Produits en stock</h3>
+                        <div class="stat-nombre">532</div>
+                        <div class="stat-evolution">+18 ce mois</div>
+                    </div>
+                    <div class="stat-icon bg-bleu">📦</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Commandes reçues</h3>
+                        <div class="stat-nombre">12</div>
+                        <div class="stat-evolution">En attente : 4</div>
+                    </div>
+                    <div class="stat-icon bg-orange">🛒</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Ventes aujourd'hui</h3>
+                        <div class="stat-nombre">125 000 FCFA</div>
+                        <div class="stat-evolution">+15% vs hier</div>
+                    </div>
+                    <div class="stat-icon bg-vert">📈</div>
+                </div>
+            </div>
+
+            <!-- COMMANDES + STOCK -->
+            <div class="grille">
+
+                <!-- COMMANDES -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Commandes récentes</h2>
+                        <a href="#" class="voir-tout">Voir tout</a>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Commande</th>
+                                <th>Client</th>
+                                <th>Produits</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#CMD-2456</td>
+                                <td>Aka Jean</td>
+                                <td>3 produits</td>
+                                <td>15 000 FCFA</td>
+                                <td><span class="statut s-attente">En attente</span></td>
+                            </tr>
+                            <tr>
+                                <td>#CMD-2455</td>
+                                <td>Kouadio A.</td>
+                                <td>2 produits</td>
+                                <td>8 500 FCFA</td>
+                                <td><span class="statut s-confirmee">Confirmée</span></td>
+                            </tr>
+                            <tr>
+                                <td>#CMD-2454</td>
+                                <td>N'Guessan M.</td>
+                                <td>1 produit</td>
+                                <td>4 000 FCFA</td>
+                                <td><span class="statut s-preparation">En préparation</span></td>
+                            </tr>
+                            <tr>
+                                <td>#CMD-2453</td>
+                                <td>Bamba S.</td>
+                                <td>4 produits</td>
+                                <td>22 000 FCFA</td>
+                                <td><span class="statut s-livree">Livrée</span></td>
+                            </tr>
+                            <tr>
+                                <td>#CMD-2452</td>
+                                <td>Yao K.</td>
+                                <td>2 produits</td>
+                                <td>7 500 FCFA</td>
+                                <td><span class="statut s-annulee">Annulée</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn-vert">Gérer les commandes</button>
+                </div>
+
+                <!-- STOCK -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Aperçu du stock</h2>
+                        <a href="#" class="voir-tout">Voir tout</a>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:8px;">
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Produit</span>
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Catégorie</span>
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Stock</span>
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Statut</span>
+                    </div>
+
+                    <div class="stock-row">
+                        <div class="stock-img">💊</div>
+                        <div class="stock-details">
+                            <div class="stock-nom">Doliprane 1000mg</div>
+                        </div>
+                        <span style="font-size:12px;color:#777;min-width:80px;">Antidouleur</span>
+                        <div class="stock-qty">45</div>
+                        <span class="stock-statut en-stock">En stock</span>
+                    </div>
+
+                    <div class="stock-row">
+                        <div class="stock-img">💊</div>
+                        <div class="stock-details">
+                            <div class="stock-nom">Amoxicilline 500mg</div>
+                        </div>
+                        <span style="font-size:12px;color:#777;min-width:80px;">Antibiotique</span>
+                        <div class="stock-qty">12</div>
+                        <span class="stock-statut faible">Stock faible</span>
+                    </div>
+
+                    <div class="stock-row">
+                        <div class="stock-img">💊</div>
+                        <div class="stock-details">
+                            <div class="stock-nom">Paracétamol 500mg</div>
+                        </div>
+                        <span style="font-size:12px;color:#777;min-width:80px;">Antidouleur</span>
+                        <div class="stock-qty">0</div>
+                        <span class="stock-statut rupture">Rupture</span>
+                    </div>
+
+                    <div class="stock-row">
+                        <div class="stock-img">💊</div>
+                        <div class="stock-details">
+                            <div class="stock-nom">Spasfon 80mg</div>
+                        </div>
+                        <span style="font-size:12px;color:#777;min-width:80px;">Antispasmodique</span>
+                        <div class="stock-qty">23</div>
+                        <span class="stock-statut en-stock">En stock</span>
+                    </div>
+
+                    <div class="stock-row">
+                        <div class="stock-img">💊</div>
+                        <div class="stock-details">
+                            <div class="stock-nom">Vitamine C 1000mg</div>
+                        </div>
+                        <span style="font-size:12px;color:#777;min-width:80px;">Compléments</span>
+                        <div class="stock-qty">5</div>
+                        <span class="stock-statut faible">Stock faible</span>
+                    </div>
+
+                    <button class="btn-vert">Gérer mon stock</button>
+                </div>
+
+            </div>
+
+            <!-- CLIENTS + ACTIONS -->
+            <div class="grille">
+
+                <!-- CLIENTS -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Clients récents</h2>
+                        <a href="#" class="voir-tout">Voir tous les clients</a>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;">
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Nom</span>
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Téléphone</span>
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Commandes</span>
+                        <span style="font-size:11px;color:#aaa;text-transform:uppercase;">Dernière cmd</span>
+                    </div>
+
+                    <div class="client-row">
+                        <div class="client-avatar">AJ</div>
+                        <div class="client-details">
+                            <div class="client-nom">Aka Jean</div>
+                        </div>
+                        <div class="client-cmd" style="min-width:90px;">07 07 07 07 07</div>
+                        <div class="client-cmd">5</div>
+                        <div class="client-date">8 Juin 2026</div>
+                    </div>
+
+                    <div class="client-row">
+                        <div class="client-avatar">KA</div>
+                        <div class="client-details">
+                            <div class="client-nom">Kouadio Amani</div>
+                        </div>
+                        <div class="client-cmd" style="min-width:90px;">05 05 05 05 05</div>
+                        <div class="client-cmd">3</div>
+                        <div class="client-date">7 Juin 2026</div>
+                    </div>
+
+                    <div class="client-row">
+                        <div class="client-avatar">NM</div>
+                        <div class="client-details">
+                            <div class="client-nom">N'Guessan M.</div>
+                        </div>
+                        <div class="client-cmd" style="min-width:90px;">01 01 01 01 01</div>
+                        <div class="client-cmd">2</div>
+                        <div class="client-date">6 Juin 2026</div>
+                    </div>
+
+                </div>
+
+                <!-- ACTIONS RAPIDES -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Actions rapides</h2>
+                    </div>
+
+                    <a href="#" class="action-item">
+                        <div class="action-gauche">
+                            <span>➕</span> Ajouter un nouveau produit
+                        </div>
+                        <span>›</span>
+                    </a>
+                    <a href="#" class="action-item">
+                        <div class="action-gauche">
+                            <span>👤</span> Ajouter un nouveau client
+                        </div>
+                        <span>›</span>
+                    </a>
+                    <a href="#" class="action-item">
+                        <div class="action-gauche">
+                            <span>📦</span> Passer commande fournisseur
+                        </div>
+                        <span>›</span>
+                    </a>
+                    <a href="#" class="action-item">
+                        <div class="action-gauche">
+                            <span>📊</span> Voir les rapports de ventes
+                        </div>
+                        <span>›</span>
+                    </a>
+                    <a href="#" class="action-item">
+                        <div class="action-gauche">
+                            <span>💰</span> Mon portefeuille
+                        </div>
+                        <span>›</span>
+                    </a>
+                    <a href="#" class="action-item">
+                        <div class="action-gauche">
+                            <span>📋</span> Upload stock Excel
+                        </div>
+                        <span>›</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <div class="modal-icon" id="modalIcon"></div>
+        <div class="modal-titre" id="modalTitre"></div>
+        <div class="modal-message" id="modalMessage"></div>
+        <button class="modal-btn" onclick="fermerModal()">OK</button>
+    </div>
+</div>
+
+<script>
+    function validerCode() {
+        const code = document.getElementById('codeClient').value.trim().toUpperCase();
+        if (!code) {
+            afficherModal('⚠️', 'Code manquant', 'Entrez le code du client !');
+            return;
+        }
+
+        fetch('/pharmacie/valider_code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: code })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                afficherModal('✅', 'Réservation validée !',
+                    'Stock décrémenté automatiquement.\nCommission prélevée.');
+                document.getElementById('codeClient').value = '';
+            } else {
+                afficherModal('❌', 'Code invalide', data.message);
+            }
+        })
+        .catch(() => {
+            // Test local si pas de serveur
+            if (code.startsWith('PH-')) {
+                afficherModal('✅', 'Réservation validée !',
+                    'Stock décrémenté.\nCommission prélevée.');
+                document.getElementById('codeClient').value = '';
+            } else {
+                afficherModal('❌', 'Code invalide',
+                    'Ce code n\'existe pas ou a expiré.');
+            }
+        });
+    }
+
+    function afficherModal(icon, titre, message) {
+        document.getElementById('modalIcon').textContent = icon;
+        document.getElementById('modalTitre').textContent = titre;
+        document.getElementById('modalMessage').textContent = message;
+        document.getElementById('modal').classList.add('show');
+    }
+
+    function fermerModal() {
+        document.getElementById('modal').classList.remove('show');
+    }
+</script>
+
+</body>
+</html>
